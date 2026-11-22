@@ -327,21 +327,17 @@ const useCap = n => (window.claude && window.claude.use) ? window.claude.use(n) 
     if (u) uid = await u.id();
   } catch (e) {}
 })();
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbx4Q-pjis1BOaOKd3Ziupu6q0pOhu7-du5-GQdOtx8wbLvGubHphXzW--VD1hIOcoukYQ/exec'; /* URL do Apps Script (termina em /exec). Colar aqui depois de publicar o script. */
 function syncRemote(){
   syncChain = syncChain.then(async () => {
     try {
-      if (!db || !uid) return;
-      if (!ALUNO) return;
-      await db.doc('resultados/' + uid).set({
-        nome: ALUNO,
-        entradas: S.entradas || 0,
-        stats: S.stats || {},
-        atualizado: new Date().toISOString(),
-        xp: S.xp,
-        sequencia: streak(),
-        resultados: S.results,
-        erros: S.mistakes.map(m => ({ q: m.q, de: m.from, exp: m.exp }))
-      });
+      if (!SHEETS_URL || !ALUNO) return;
+      const st = S.stats || {};
+      let r = 0, t = 0;
+      Object.keys(st).forEach(id => { r += st[id].r; t += st[id].t; });
+      const etapas = Object.keys(S.results).filter(id => S.results[id].done).length;
+      const body = { aluno: ALUNO, atualizado: new Date().toISOString(), xp: S.xp, sequencia: streak(), etapas_concluidas: etapas, acertos: r, tentativas: t, resultados: S.results, stats: st };
+      await fetch(SHEETS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) });
     } catch (e) {}
   });
 }
@@ -2149,19 +2145,25 @@ function summarize(doc){
     <div class="sec"><h3>Erros para revisar</h3>${erros ? `<ul>${erros}</ul>` : '<p class="muted" style="margin:0">Nenhum erro guardado.</p>'}</div>
   </div>`;
 }
+const tituloDe = id => (FLAT.find(n => n.id === id) || {}).title || id;
+function adminCard(a){
+  let res = {}; try { res = JSON.parse(a.resultados || '{}'); } catch (e) {}
+  const linhas = Object.keys(res).map(id => `<li>${esc(tituloDe(id))}: melhor ${res[id].best ?? 0}% (${res[id].attempts ?? 0} tentativa${(res[id].attempts ?? 0) === 1 ? '' : 's'})</li>`).join('');
+  const pct = a.tentativas ? Math.round(a.acertos / a.tentativas * 100) : 0;
+  return `<section class="card" style="margin-top:12px"><h3>${esc(a.aluno)}</h3><p class="muted">Atualizado: ${esc(a.atualizado)}</p><p>XP ${esc(a.xp)} · sequência ${esc(a.sequencia)} · etapas concluídas ${esc(a.etapas_concluidas)} · acerto geral ${pct}%</p><ul>${linhas || '<li>Nenhuma etapa respondida ainda.</li>'}</ul></section>`;
+}
 async function loadAdmin(){
   const box = $('#adminCards');
-  if (!db) { box.innerHTML = '<p class="muted">Sem conexão com o banco de dados neste aparelho.</p>'; return; }
+  if (!SHEETS_URL) { box.innerHTML = '<p class="muted">A planilha ainda não está configurada no app.</p>'; return; }
+  let k = ''; try { k = localStorage.getItem('trilha-chave') || ''; } catch (e) {}
+  if (!k) { k = prompt('Chave de acesso da planilha:') || ''; try { localStorage.setItem('trilha-chave', k); } catch (e) {} }
   box.innerHTML = '<p class="muted">Carregando...</p>';
   try {
-    const snap = await db.collection('resultados').get();
-    const docs = snap.docs.filter(d => d.exists);
-    box.innerHTML = docs.length
-      ? docs.map(summarize).join('')
-      : '<p class="muted">Ainda não há dados. Os envios começam quando alguém responde a uma pergunta.</p>';
-  } catch (e) {
-    box.innerHTML = '<p class="muted">Não consegui carregar os dados agora. Tente de novo.</p>';
-  }
+    const res = await fetch(SHEETS_URL + '?k=' + encodeURIComponent(k));
+    const j = await res.json();
+    if (j.erro) { try { localStorage.removeItem('trilha-chave'); } catch (e) {} box.innerHTML = '<p class="muted">Chave incorreta. Recarregue a área do adulto para tentar de novo.</p>'; return; }
+    box.innerHTML = j.alunos.length ? j.alunos.map(adminCard).join('') : '<p class="muted">Ainda não há dados.</p>';
+  } catch (e) { box.innerHTML = '<p class="muted">Não consegui carregar os dados agora. Tente de novo.</p>'; }
 }
 $('#btnAdmin').addEventListener('click', () => {
   show('admin');
