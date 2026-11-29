@@ -1442,7 +1442,8 @@ const GEO_UNITS = [
   { id:'mestre', sub:'Trilha Mestre · simulado final', title:'Simulado da prova', lessons:[], boss:{ id:'mestre-boss', title:'Trilha Mestre', boss:true, mestre:true, resumo:[], qs: shuffle(ALL_MC).slice(0, 20) } }
 ];
 const SUBJECTS = [
-  { id:'his', name:'História · Brasil - Segundo Reinado', active:true }
+  { id:'his', name:'História · Brasil - Segundo Reinado', active:true },
+  { id:'mat', name:'Matemática · Sistemas e plano cartesiano', active:true }
 ];
 let currentSubject = 'his';
 GEO_UNITS.forEach(u => { u.subj = u.id === 'mestre' ? 'mestre' : 'geo'; });
@@ -1759,7 +1760,121 @@ CIE_UNITS.forEach(u => { u.boss = mkBoss(u.lessons, u.id + '-boss', 'Simulado: '
 CIE_UNITS[0].lessons[0].free = true;
 
 /* Conteúdo arquivado (não exibido): GEO_UNITS, MAT_UNITS, MAT1_UNITS, ENG_UNITS, CIE_UNITS. */
-const ALL_UNITS = [...HIS_UNITS];
+/* ---------- MATEMÁTICA · SISTEMAS LINEARES, PROBLEMAS E PLANO CARTESIANO (exercícios inéditos, em ordem de dificuldade) ---------- */
+/* cada item: [pergunta, alternativa correta, distrator, distrator, distrator, explicação]; a alternativa correta é sorteada por rotação determinística */
+const MATR = { n: 0 };
+const MT = (id, title, resumo, items) => ({ id, title, resumo, qs: items.map(([q, c, d1, d2, d3, exp]) => { const r = MATR.n++ % 4, o = [c, d1, d2, d3]; return { q, opts: o.map((_, j) => o[(j + r) % 4]), a: (4 - r) % 4, exp }; }) });
+const MAT8_UNITS = [
+  { id:'sis', subj:'mat', sub:'Matemática · Sistemas lineares · Método da adição', title:'Sistemas pelo método da adição', lessons:[
+    MT('sis-soma', 'Somar para eliminar', [
+      'Um sistema de equações reúne duas equações com as mesmas incógnitas. A solução é o par (x, y) que satisfaz as duas ao mesmo tempo.',
+      'No método da adição, somamos as equações membro a membro. Para eliminar uma incógnita, os coeficientes dela precisam ser opostos, como 4 e −4.',
+      'Depois de achar o valor de uma incógnita, substitua em uma das equações originais para achar a outra.',
+      'Confira sempre a solução nas duas equações. Se alguma não fechar, houve erro de conta.'
+    ], [
+      ['Sistema: x + y = 10 e x − y = 4. Qual é a solução?', '(7, 3)', '(3, 7)', '(6, 4)', '(5, 5)', 'Somando: 2x = 14, então x = 7. Em x + y = 10: y = 3. Confira: 7 − 3 = 4.'],
+      ['Sistema: x + 2y = 9 e x − 2y = 1. Qual é a solução?', '(5, 2)', '(2, 5)', '(4, 3)', '(3, 4)', 'Somando: 2x = 10, então x = 5. Em x + 2y = 9: 2y = 4, então y = 2. Confira: 5 − 4 = 1.'],
+      ['Sistema: 3x + y = 11 e −3x + 2y = 4. Qual é a solução?', '(2, 5)', '(5, 2)', '(2, 4)', '(4, 1)', 'Somando: 3y = 15, então y = 5. Em 3x + y = 11: 3x = 6, então x = 2. Confira: −6 + 10 = 4.'],
+      ['Sistema: 2x + 5y = 1 e 3x − 2y = 11. Qual é a solução?', '(3, −1)', '(−1, 3)', '(3, 1)', '(1, −1)', 'Multiplique a 1ª por 2 e a 2ª por 5 para zerar y: 4x + 10y = 2 e 15x − 10y = 55. Somando: 19x = 57, então x = 3. Em 2x + 5y = 1: 6 + 5y = 1, então y = −1.']
+    ]),
+    MT('sis-mult', 'Multiplicar antes de somar', [
+      'Quando nenhum coeficiente é oposto, multiplique uma das equações por um número para criar coeficientes opostos.',
+      'Escolha o multiplicador que iguala o coeficiente de uma incógnita ao da outra equação, com sinal trocado.',
+      'Multiplicar todos os termos de uma equação por um mesmo número não muda a solução.',
+      'Ao somar, a incógnita escolhida desaparece e sobra uma equação com uma letra só.'
+    ], [
+      ['Sistema: 2x + y = 8 e x + 2y = 7. Qual é a solução?', '(3, 2)', '(2, 3)', '(4, 0)', '(1, 4)', 'Multiplique a 2ª por −2: −2x − 4y = −14. Somando com a 1ª: −3y = −6, então y = 2. Em 2x + y = 8: 2x = 6, então x = 3. Confira: 3 + 4 = 7.'],
+      ['Sistema: 3x + 2y = 16 e 2x + 5y = 18. Qual é a solução?', '(4, 2)', '(2, 4)', '(4, 3)', '(5, 1)', 'Multiplique a 1ª por 5 e a 2ª por −2: 15x + 10y = 80 e −4x − 10y = −36. Somando: 11x = 44, então x = 4. Em 3x + 2y = 16: 2y = 4, então y = 2. Confira: 8 + 10 = 18.'],
+      ['Sistema: 2x − 3y = −6 e 5x + 2y = 23. Qual é a solução?', '(3, 4)', '(4, 3)', '(3, −4)', '(−3, 4)', 'Multiplique a 1ª por 2 e a 2ª por 3: 4x − 6y = −12 e 15x + 6y = 69. Somando: 19x = 57, então x = 3. Em 5x + 2y = 23: 15 + 2y = 23, então y = 4. Confira: 6 − 12 = −6.'],
+      ['Qual sistema tem como solução o par (2, −1)?', 'x + y = 1 e x − y = 3', 'x + y = 3 e x − y = 1', '2x + y = 5 e x + y = 1', 'x − y = 1 e x + 2y = 0', 'Teste cada sistema com x = 2 e y = −1. Em x + y = 1: 2 − 1 = 1 ✓. Em x − y = 3: 2 + 1 = 3 ✓. Os outros falham em pelo menos uma equação.']
+    ]),
+    MT('sis-desafio', 'Desafio com sistemas', [
+      'Uma solução de sistema satisfaz todas as equações ao mesmo tempo. Se um par não satisfaz uma equação, ele não é a solução.',
+      'Para achar um valor pedido, como x + y ou x · y, resolva o sistema primeiro e só depois faça a conta final.',
+      'Quando há letras nas equações, como a e b, substitua a solução conhecida para achar essas letras.'
+    ], [
+      ['Um sistema tem solução (2, 3). Qual equação NÃO pode fazer parte desse sistema?', 'x − 2y = 4', 'x + y = 5', '3x − y = 3', '2x + y = 7', 'Substitua (2, 3): x − 2y = 2 − 6 = −4, que é diferente de 4. Por isso essa equação não pode pertencer ao sistema.'],
+      ['Qual é o valor de x + y no sistema 4x + y = 11 e 2x − y = 1?', '5', '3', '7', '6', 'Somando: 6x = 12, então x = 2. Em 4x + y = 11: y = 3. Logo x + y = 5. Confira: 2 · 2 − 3 = 1.'],
+      ['Qual é o valor do produto x · y no sistema x + y = 9 e x − y = 1?', '20', '4', '45', '16', 'Somando: 2x = 10, então x = 5. Em x + y = 9: y = 4. Produto: 5 · 4 = 20.'],
+      ['A solução do sistema ax + y = 0 e 2x − by = 4 é o par (1, −2). Quais são a e b?', 'a = 2 e b = 1', 'a = −2 e b = 1', 'a = 2 e b = −1', 'a = 1 e b = 2', 'Substitua (1, −2) na 1ª equação: a · 1 + (−2) = 0, então a = 2. Na 2ª: 2 · 1 − b · (−2) = 4, então 2 + 2b = 4 e b = 1.']
+    ])
+  ] },
+  { id:'prob', subj:'mat', sub:'Matemática · Sistemas lineares · Problemas', title:'Problemas com sistemas', lessons:[
+    MT('prob-montar', 'Montando o sistema', [
+      'Em problemas, dê uma letra para cada quantidade desconhecida. Por exemplo: x para o preço do caderno e y para o preço da caneta.',
+      'Escreva uma equação para cada informação do enunciado. Assim você tem um sistema com duas equações e duas incógnitas.',
+      'Resolva o sistema e confira se a resposta faz sentido: preços são positivos e quantidades são números inteiros.',
+      'Confira a resposta voltando ao enunciado e refazendo as contas com os valores encontrados.'
+    ], [
+      ['A soma de dois números é 58 e a diferença entre eles é 14. Quais são esses números?', '36 e 22', '44 e 14', '40 e 18', '32 e 26', 'Chame os números de x e y: x + y = 58 e x − y = 14. Somando: 2x = 72, então x = 36. Em x + y = 58: y = 22.'],
+      ['Dois cadernos e três canetas custam R$ 31. Um caderno e duas canetas custam R$ 17. Quanto custa um caderno?', 'R$ 11', 'R$ 9', 'R$ 13', 'R$ 7', 'Com c (caderno) e p (caneta): 2c + 3p = 31 e c + 2p = 17. Multiplique a 2ª por −2: −2c − 4p = −34. Somando com a 1ª: −p = −3, então p = 3. Em c + 2p = 17: c = 11. Confira: 22 + 9 = 31.'],
+      ['Em um show, ingressos de pista custam R$ 80 e de camarote custam R$ 150. Foram vendidos 50 ingressos e a arrecadação foi R$ 5.400. Quantos ingressos de camarote foram vendidos?', '20', '30', '25', '15', 'Com p (pista) e c (camarote): p + c = 50 e 80p + 150c = 5.400. Dividindo a 2ª por 10: 8p + 15c = 540. Multiplique a 1ª por −8: −8p − 8c = −400. Somando: 7c = 140, então c = 20. Confira: 80 · 30 + 150 · 20 = 5.400.']
+    ]),
+    MT('prob-precos', 'Preços e quantidades', [
+      'Em problemas de compras, uma equação costuma representar a quantidade de itens e a outra, o valor total pago.',
+      'Multiplique cada preço pela quantidade comprada e some. Esse é o valor total de cada compra.',
+      'Depois de resolver, confira se os preços encontrados geram o total de cada compra do enunciado.'
+    ], [
+      ['Num mercadinho, 3 pacotes de arroz e 1 pacote de feijão custam R$ 25. Já 2 pacotes de arroz e 3 de feijão custam R$ 40. Quanto custa um pacote de arroz?', 'R$ 5', 'R$ 10', 'R$ 6', 'R$ 8', 'Com a (arroz) e f (feijão): 3a + f = 25 e 2a + 3f = 40. Multiplique a 1ª por −3: −9a − 3f = −75. Somando com a 2ª: −7a = −35, então a = 5. Em 3a + f = 25: f = 10. Confira: 2 · 5 + 3 · 10 = 40.'],
+      ['Uma loja vende camisetas por R$ x e bonés por R$ y. Duas camisetas e um boné custam R$ 70. Uma camiseta e três bonés custam R$ 65. Quanto custa uma camiseta?', 'R$ 29', 'R$ 12', 'R$ 35', 'R$ 26', 'Com 2x + y = 70 e x + 3y = 65. Multiplique a 2ª por −2: −2x − 6y = −130. Somando com a 1ª: −5y = −60, então y = 12. Em 2x + y = 70: 2x = 58, então x = 29. Confira: 29 + 36 = 65.']
+    ]),
+    MT('prob-desafio', 'Desafios com idades e lanches', [
+      'Em problemas com relações como "o dobro de" ou "3 a mais que", escreva essa relação como uma equação.',
+      'Use a relação para trocar uma incógnita pela outra e reduzir o sistema a uma equação só.',
+      'Cada informação do enunciado vira uma equação. Não misture o preço de um item com o do outro.'
+    ], [
+      ['A idade de Ana é o dobro da idade de Bruno menos 3 anos. A soma das idades é 27. Qual é a idade de Bruno?', '10', '17', '12', '9', 'Com a = 2b − 3 e a + b = 27. Substitua a: 2b − 3 + b = 27, então 3b = 30 e b = 10. Então a = 17. Confira: 17 + 10 = 27.'],
+      ['Em uma lanchonete, x é o preço de um pão de queijo e y é o preço de um suco. Três pães de queijo e dois sucos custam R$ 42. Um pão de queijo e cinco sucos custam R$ 40. Qual sistema representa o problema?', '3x + 2y = 42 e x + 5y = 40', '2x + 3y = 42 e 5x + y = 40', '3x + 2y = 40 e x + 5y = 42', 'x + 2y = 42 e 3x + 5y = 40', 'Cada informação vira uma equação: 3 pães e 2 sucos somam R$ 42, logo 3x + 2y = 42. 1 pão e 5 sucos somam R$ 40, logo x + 5y = 40.'],
+      ['Nas mesmas condições da questão anterior, quanto custa um suco?', 'R$ 6', 'R$ 10', 'R$ 8', 'R$ 4', 'Com 3x + 2y = 42 e x + 5y = 40: isole x = 40 − 5y. Substitua: 120 − 15y + 2y = 42, então 13y = 78 e y = 6. Confira: 3 · 10 + 2 · 6 = 42 e 10 + 5 · 6 = 40.']
+    ])
+  ] },
+  { id:'pc', subj:'mat', sub:'Matemática · Plano cartesiano · Localização de pontos', title:'Localização de pontos', lessons:[
+    MT('pc-eixos', 'Eixos e pares ordenados', [
+      'O plano cartesiano tem dois eixos perpendiculares: o eixo horizontal (x) e o eixo vertical (y). O ponto em que eles se cruzam é a origem, O(0, 0).',
+      'Cada ponto é indicado por um par ordenado (x, y). O primeiro número é a abscissa e o segundo é a ordenada.',
+      'A ordem importa: (2, 5) e (5, 2) são pontos diferentes.',
+      'X positivo fica à direita da origem e x negativo fica à esquerda. Y positivo fica acima e y negativo fica abaixo.'
+    ], [
+      ['No ponto P(3, −2), qual é a abscissa?', '3', '−2', '2', '(3, −2)', 'A abscissa é o primeiro número do par: x = 3. O −2 é a ordenada.'],
+      ['Qual é a ordenada do ponto B(−4, 5)?', '5', '−4', '−5', '(−4, 5)', 'A ordenada é o segundo número do par: y = 5.'],
+      ['Um ponto fica 3 unidades à direita da origem e 2 unidades acima dela. Qual é o par ordenado desse ponto?', '(3, 2)', '(2, 3)', '(−3, 2)', '(3, −2)', 'Direita é x positivo, então x = 3. Acima é y positivo, então y = 2. O par é (3, 2).'],
+      ['Qual destes pontos está sobre o eixo x?', '(5, 0)', '(0, 4)', '(−3, 3)', '(2, 2)', 'Pontos do eixo x têm ordenada zero. Em (5, 0), y = 0.']
+    ]),
+    MT('pc-quadrantes', 'Quadrantes e simetrias', [
+      'Os eixos dividem o plano em quatro quadrantes. O I tem x e y positivos; o II tem x negativo e y positivo; o III tem x e y negativos; o IV tem x positivo e y negativo.',
+      'Simétrico em relação ao eixo x: mantém x e troca o sinal de y. Exemplo: (2, −5) vira (2, 5).',
+      'Simétrico em relação à origem: troca os sinais de x e de y. Exemplo: (2, −5) vira (−2, 5).'
+    ], [
+      ['Em qual quadrante está o ponto P(−2, 3)?', 'II', 'I', 'III', 'IV', 'x = −2 é negativo e y = 3 é positivo. Isso é o quadrante II.'],
+      ['Em qual quadrante está o ponto Q(−1, −4)?', 'III', 'II', 'IV', 'I', 'x = −1 e y = −4 são negativos. Isso é o quadrante III.'],
+      ['Qual é o simétrico do ponto (2, −5) em relação ao eixo x?', '(2, 5)', '(−2, −5)', '(−2, 5)', '(5, −2)', 'Em relação ao eixo x, a abscissa fica igual e a ordenada troca de sinal: (2, 5).'],
+      ['Qual é o simétrico do ponto (2, −5) em relação à origem?', '(−2, 5)', '(2, 5)', '(−2, −5)', '(5, −2)', 'Em relação à origem, os dois sinais trocam: (−2, 5).']
+    ]),
+    MT('pc-figuras', 'Distâncias e figuras', [
+      'Pontos com a mesma abscissa estão na mesma vertical. A distância entre eles é a diferença entre as ordenadas, sempre positiva.',
+      'Pontos com a mesma ordenada estão na mesma horizontal. A distância entre eles é a diferença entre as abscissas.',
+      'Um quadrado de lado L tem área L². Para achar o lado, meça a distância entre dois vértices vizinhos.',
+      'Triângulo com base e altura sobre os eixos: área = base × altura ÷ 2.'
+    ], [
+      ['Os pontos A(2, 1) e B(2, 7) estão na mesma vertical. Qual é a distância entre eles?', '6', '8', '5', '9', 'Mesma abscissa (x = 2). A distância é 7 − 1 = 6.'],
+      ['Um quadrado tem vértices (1, 1), (4, 1), (4, 4) e (1, 4). Qual é a medida do lado?', '3', '9', '6', '4', 'De (1, 1) até (4, 1) são 4 − 1 = 3 unidades na horizontal. Logo o lado mede 3. A área seria 9.'],
+      ['Os vértices de um triângulo são A(0, 0), B(4, 0) e C(0, 3). Qual é a área do triângulo?', '6', '12', '7', '3', 'A base AB mede 4 e a altura OC mede 3. Área = 4 × 3 ÷ 2 = 6. Sem dividir por 2, daria 12, que é a área do retângulo.']
+    ]),
+    MT('pc-desafio', 'Desafio: pontos e sistemas', [
+      'A distância de um ponto P(x, y) ao eixo x é o valor de y sem sinal. A distância ao eixo y é o valor de x sem sinal.',
+      'Um ponto que pertence a duas retas é a solução do sistema formado pelas equações dessas retas.',
+      'Para achar esse ponto, resolva o sistema pelo método da adição. Depois confira o par nas duas equações.'
+    ], [
+      ['Qual é a distância do ponto P(−3, −7) ao eixo x?', '7', '3', '−7', '10', 'A distância ao eixo x é o valor de y sem sinal: 7.'],
+      ['As retas x + y = 6 e x − y = 2 se cruzam em qual ponto?', '(4, 2)', '(2, 4)', '(3, 3)', '(5, 1)', 'Somando: 2x = 8, então x = 4. Em x + y = 6: y = 2. Confira: 4 − 2 = 2.'],
+      ['Qual ponto pertence às retas x + y = 4 e 2x − y = 2?', '(2, 2)', '(1, 3)', '(3, 1)', '(4, 0)', 'Somando: 3x = 6, então x = 2. Em x + y = 4: y = 2. Confira: 2 · 2 − 2 = 2.']
+    ])
+  ] }
+];
+MAT8_UNITS.forEach(u => { u.boss = mkBoss(u.lessons, u.id + '-boss', 'Simulado: ' + u.title); });
+MAT8_UNITS[0].lessons[0].free = true;
+
+const ALL_UNITS = [...HIS_UNITS, ...MAT8_UNITS];
 const FLAT = ALL_UNITS.flatMap(u => [...u.lessons, u.boss]);
 
 /* ---------- PROGRESS ---------- */
