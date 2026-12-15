@@ -1876,7 +1876,7 @@ MAT8_UNITS.forEach(u => { u.boss = mkBoss(u.lessons, u.id + '-boss', 'Simulado: 
 MAT8_UNITS[0].lessons[0].free = true;
 
 /* ---------- INGLÊS · RECUPERAÇÃO (could/should, gerúndio e infinitivo, voz passiva, particípio passado) ----------
-   Cada tentativa sorteia 10 perguntas de um banco de 15. Passa com nota 9 ou 10 (no máximo 1 erro). Com 2 erros, refaz com perguntas novas.
+   Cada tentativa sorteia 10 perguntas de um banco com cerca de 45. Passa com nota 9 ou 10 (no máximo 1 erro). Com 2 erros, refaz com perguntas novas.
    Ao errar, a aluna vê a teoria e refaz com perguntas diferentes do banco. Duas respostas erradas encerram a tentativa. */
 const RECR = { n: 0 };
 const RQ = items => items.map(([q, c, d1, d2, d3, exp]) => { const r = RECR.n++ % 4, o = [c, d1, d2, d3]; return { q, opts: o.map((_, j) => o[(j + r) % 4]), a: (4 - r) % 4, exp }; });
@@ -2172,10 +2172,28 @@ function startLesson(n){
   $('#btnResumo').hidden = true;
   $('#resumo').hidden = true;
   show('lesson');
+  if (n.rec) return showWordWarning(n);
+  continueStart(n);
+}
+function continueStart(n){
   if (n.mestre || n.id === 'review') return renderQ();
   const miss = S.lessonMiss[n.id];
   if (miss && miss.length) showMissReview(n, miss);
   else renderQ();
+}
+/* Aviso antes de cada tentativa de recuperação: palavras desconhecidas precisam ser pesquisadas */
+function showWordWarning(n){
+  $('#lpbar').style.width = '0%';
+  renderHearts();
+  $('#lq').innerHTML = `<p class="qnum">Antes de começar</p><h3 style="margin-bottom:8px">${esc(n.title)}</h3>` +
+    `<div class="resumo" style="margin-top:0"><p style="margin:0 0 8px"><b>Atenção: palavras desconhecidas.</b></p>` +
+    `<p style="margin:0 0 8px">Se você encontrar qualquer palavra nas perguntas que não souber o significado, pare e faça o seguinte:</p>` +
+    `<ul><li>Procure a palavra no dicionário ou em um tradutor.</li><li>Anote a palavra e a frase em que ela aparece.</li><li>Aprenda o significado da palavra e da frase, antes de responder.</li></ul></div>` +
+    `<button class="btn" id="okWarn" type="button" style="margin-top:14px">Entendi, vamos começar</button>`;
+  $('#sheet').hidden = true;
+  $('#sbtn').hidden = true;
+  $('#selfgrade').hidden = true;
+  $('#okWarn').onclick = () => { $('#sheet').hidden = false; continueStart(n); };
 }
 /* Revisão obrigatória após reprovação: aulinha com a teoria da lição e o que o aluno errou */
 function showMissReview(n, miss){
