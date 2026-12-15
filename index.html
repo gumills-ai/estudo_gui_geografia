@@ -1891,78 +1891,78 @@ const recSample = n => {
 };
 const RECU = (id, title, boss, sub, resumo, bank) => ({ id, subj:'rec', sub, title, lessons:[{ id: id + '-l', title, resumo, bank, qs: bank, size: 10, rec: true }], boss: { id: id + '-boss', title: 'Simulado: ' + boss, boss: true, rec: true, resumo, bank, qs: bank, size: 10 } });
 const REC_R1 = RQ([
-  ['You look exhausted. You ___ go to bed earlier tonight.', 'should', 'shoulds', 'should to', 'to should', 'Should vem antes do verbo base, sem “to” e sem “s”: You should go to bed earlier.'],
-  ['When I was five, I ___ swim very well.', 'could', 'can', 'could have', 'should not', 'Could indica capacidade no passado: I could swim = eu sabia nadar.'],
-  ['You ___ eat so much sugar. It is very bad for your health.', 'shouldn’t', 'should', 'couldn’t have', 'should to', 'Shouldn’t é conselho negativo: você não deveria comer tanto açúcar.'],
-  ['You ___ ask for help. That is a good idea.', 'should', 'shouldn’t', 'should to', 'shoulds', 'Should dá conselho: You should ask for help.'],
-  ['Ana didn’t study and failed the test. She ___ studied more.', 'should have', 'should', 'should to have', 'shoulded', 'Should have + particípio critica o que deveria ter acontecido: She should have studied more.'],
-  ['I’m sorry I missed your party. I ___ called you to explain.', 'should have', 'should', 'shouldn’t have', 'should to have', 'Should have + particípio = deveria ter feito. Ligar era o certo, e não aconteceu.'],
-  ['Mom: “You ___ bought that jacket! Now you have no money.”', 'shouldn’t have', 'should have', 'shouldn’t bought', 'couldn’t bought', 'Shouldn’t have + particípio = não deveria ter comprado, e comprou.'],
-  ['The bus was late, so we ___ taken a taxi.', 'could have', 'could taken', 'could to take', 'could take', 'Could have + particípio = era possível no passado, mas não aconteceu: we could have taken a taxi.'],
-  ['I ___ helped you yesterday, but I was busy.', 'could have', 'could helped', 'could help', 'should to help', 'Could have helped = eu poderia ter ajudado (mas não ajudei).'],
-  ['___ I call a doctor or wait until tomorrow? (pedindo conselho)', 'Should', 'Do', 'Should to', 'Shoulds', 'Pergunta de conselho: Should I + verbo base? Should I call a doctor?'],
-  ['Which sentence is correct? (sugestão)', 'You could try the new recipe tonight.', 'You could to try the new recipe tonight.', 'You coulds try the new recipe tonight.', 'You could tried the new recipe tonight.', 'Could + verbo base, sem “to” e sem “s”: You could try the new recipe tonight.'],
-  ['Traduza: “Você deveria ter avisado antes.”', 'You should have told me earlier.', 'You should told me earlier.', 'You should to tell me earlier.', 'You should tell me earlier.', 'Should have + particípio (told, de tell): deveria ter avisado.'],
-  ['Traduza: “Eu não deveria ter comido tanto.”', 'I shouldn’t have eaten so much.', 'I should not have eat so much.', 'I shouldn’t eaten so much.', 'I couldn’t have eaten so much.', 'Shouldn’t have + particípio (eaten). Couldn’t have eaten significa “não poderia ter comido”, sentido diferente.'],
-  ['Ana ___ say something, but she stayed quiet.', 'could have said', 'could said', 'should say', 'could to say', 'Could have said = ela poderia ter dito algo, mas não disse.'],
-  ['Which sentence means “Ela deveria ter ido ao médico”?', 'She should have gone to the doctor.', 'She should go to the doctor.', 'She should have went to the doctor.', 'She could to go to the doctor.', 'Should have + particípio: gone (de go). “went” é passado simples, não particípio.']
+  ['You look exhausted. You ___ go to bed earlier tonight.', 'should', 'shoulds', 'should to', 'to should', 'Para dar conselho no presente, use um modal seguido do verbo na forma base. Depois de modal não entram “to” nem “s”.'],
+  ['When I was five, I ___ swim very well.', 'could', 'can', 'could have', 'should not', 'Aqui se fala de uma habilidade que existia no passado. Use o modal de capacidade no passado, com o verbo na forma base.'],
+  ['You ___ eat so much sugar. It is very bad for your health.', 'shouldn’t', 'should', 'couldn’t have', 'should to', 'A frase quer evitar algo prejudicial. Confira o modal de conselho na forma negativa e observe o sentido da frase inteira.'],
+  ['You ___ ask for help. That is a good idea.', 'should', 'shouldn’t', 'should to', 'shoulds', 'A frase é um conselho positivo, no presente. Confira o sentido de cada modal e a forma do verbo que vem depois.'],
+  ['Ana didn’t study and failed the test. She ___ studied more.', 'should have', 'should', 'should to have', 'shoulded', 'Fala de algo que deveria ter acontecido no passado e não aconteceu. Use o modal seguido de “have” e do particípio do verbo.'],
+  ['I’m sorry I missed your party. I ___ called you to explain.', 'should have', 'should', 'shouldn’t have', 'should to have', 'Fala de algo que deveria ter sido feito no passado. Confira o modal, o “have” e a forma do verbo depois dele.'],
+  ['Mom: “You ___ bought that jacket! Now you have no money.”', 'shouldn’t have', 'should have', 'shouldn’t bought', 'couldn’t bought', 'Fala de um erro do passado, algo que não deveria ter sido feito. Use o modal negativo com “have” e o particípio.'],
+  ['The bus was late, so we ___ taken a taxi.', 'could have', 'could taken', 'could to take', 'could take', 'Fala de uma possibilidade do passado que não se realizou. Use o modal com “have” e o particípio do verbo.'],
+  ['I ___ helped you yesterday, but I was busy.', 'could have', 'could helped', 'could help', 'should to help', 'Fala de uma ajuda possível no passado que não aconteceu. Use o modal com “have” e o particípio do verbo.'],
+  ['___ I call a doctor or wait until tomorrow? (pedindo conselho)', 'Should', 'Do', 'Should to', 'Shoulds', 'Em perguntas de conselho, o modal vem no início, seguido do sujeito e do verbo na forma base.'],
+  ['Which sentence is correct? (sugestão)', 'You could try the new recipe tonight.', 'You could to try the new recipe tonight.', 'You coulds try the new recipe tonight.', 'You could tried the new recipe tonight.', 'Sugestões no presente usam o modal seguido do verbo na forma base. Confira o “to” e o “s” de cada opção.'],
+  ['Traduza: “Você deveria ter avisado antes.”', 'You should have told me earlier.', 'You should told me earlier.', 'You should to tell me earlier.', 'You should tell me earlier.', 'Fala de algo do passado. Use o modal de conselho com “have” e o particípio do verbo, que é irregular.'],
+  ['Traduza: “Eu não deveria ter comido tanto.”', 'I shouldn’t have eaten so much.', 'I should not have eat so much.', 'I shouldn’t eaten so much.', 'I couldn’t have eaten so much.', 'É um arrependimento sobre o passado. Use o modal negativo com “have” e o particípio do verbo, que é irregular.'],
+  ['Ana ___ say something, but she stayed quiet.', 'could have said', 'could said', 'should say', 'could to say', 'Fala de algo que era possível no passado e não aconteceu. Use o modal de possibilidade com “have” e o particípio.'],
+  ['Which sentence means “Ela deveria ter ido ao médico”?', 'She should have gone to the doctor.', 'She should go to the doctor.', 'She should have went to the doctor.', 'She could to go to the doctor.', 'Conselho sobre o passado: modal + “have” + particípio. Passado simples não serve depois de “have”.']
 ]);
 const REC_R2 = RQ([
-  ['I enjoy ___ music in the morning.', 'listening', 'to listen', 'listen', 'listened', 'Enjoy é seguido de gerúndio: I enjoy listening.'],
-  ['They decided ___ the project early.', 'to start', 'starting', 'start', 'started', 'Decide é seguido de infinitivo com “to”: decided to start.'],
-  ['She avoids ___ late to class.', 'arriving', 'to arrive', 'arrive', 'arrived', 'Avoid é seguido de gerúndio: avoids arriving.'],
-  ['The supporters expect the manager ___ at least one more season.', 'to stay', 'stay', 'staying', 'stayed', 'Expect + objeto + “to” + infinitivo: expect the manager to stay.'],
-  ['We finished ___ our homework at 9 p.m.', 'doing', 'to do', 'do', 'did', 'Finish é seguido de gerúndio: finished doing.'],
-  ['My mother asked me ___ the door before leaving.', 'to lock', 'locking', 'lock', 'locked', 'Ask + objeto + “to” + infinitivo: asked me to lock.'],
-  ['We can’t help ___ at the singer’s voice.', 'laughing', 'to laugh', 'laugh', 'laughed', 'Can’t help é seguido de gerúndio: can’t help laughing.'],
-  ['I’ll let you ___ the car tonight.', 'use', 'to use', 'using', 'used', 'Let + objeto + verbo sem “to”: let you use.'],
-  ['The teacher made us ___ the poem again.', 'read', 'to read', 'reading', 'reads', 'Make + objeto + verbo sem “to”: made us read.'],
-  ['Qual frase mostra a ação inteira, do começo ao fim?', 'I heard the girl play the piano.', 'I heard the girl playing the piano.', 'I heard the girl to play the piano.', 'I heard the girl played the piano.', 'Verbo dos sentidos + objeto + infinitivo sem “to” = ação completa. Com -ing, a ação é parcial.'],
-  ['He pretended ___ the answer.', 'to know', 'knowing', 'know', 'knew', 'Pretend é seguido de infinitivo com “to”: pretended to know.'],
-  ['I didn’t mean ___ you waiting so long.', 'to keep', 'keeping', 'keep', 'kept', 'Mean + “to” + infinitivo: didn’t mean to keep you waiting.'],
-  ['He warned me ___ bothering her.', 'to stop', 'stopping', 'stop', 'stopped', 'Warn + objeto + “to” + infinitivo: warned me to stop.'],
-  ['She was waiting for him ___ sorry.', 'to say', 'saying', 'say', 'said', 'Wait for + objeto + “to” + infinitivo: waiting for him to say sorry.'],
-  ['I don’t mind ___ so much; he has other ways of expressing what he feels.', 'him not talking', 'him not to talk', 'him not talk', 'he not talking', 'Mind é seguido de gerúndio, também na negativa: don’t mind him not talking.']
+  ['I enjoy ___ music in the morning.', 'listening', 'to listen', 'listen', 'listened', 'Veja qual forma o verbo “enjoy” pede depois de si: gerúndio ou infinitivo.'],
+  ['They decided ___ the project early.', 'to start', 'starting', 'start', 'started', 'Veja qual forma o verbo “decide” pede depois de si: gerúndio ou infinitivo.'],
+  ['She avoids ___ late to class.', 'arriving', 'to arrive', 'arrive', 'arrived', 'Veja qual forma o verbo “avoid” pede depois de si: gerúndio ou infinitivo.'],
+  ['The supporters expect the manager ___ at least one more season.', 'to stay', 'stay', 'staying', 'stayed', 'Com “expect”, há um objeto (the manager) antes do verbo principal. Confira a regra para essa estrutura.'],
+  ['We finished ___ our homework at 9 p.m.', 'doing', 'to do', 'do', 'did', 'Veja qual forma o verbo “finish” pede depois de si: gerúndio ou infinitivo.'],
+  ['My mother asked me ___ the door before leaving.', 'to lock', 'locking', 'lock', 'locked', 'Com “ask”, há um objeto (me) antes do verbo principal. Confira a regra para essa estrutura.'],
+  ['We can’t help ___ at the singer’s voice.', 'laughing', 'to laugh', 'laugh', 'laughed', 'Veja qual forma a expressão “can’t help” pede depois de si: gerúndio ou infinitivo.'],
+  ['I’ll let you ___ the car tonight.', 'use', 'to use', 'using', 'used', 'Com “let”, há um objeto antes do verbo principal. Confira se esse verbo leva “to” depois do objeto.'],
+  ['The teacher made us ___ the poem again.', 'read', 'to read', 'reading', 'reads', 'Com “make”, há um objeto antes do verbo principal. Confira se esse verbo leva “to” depois do objeto.'],
+  ['Qual frase mostra a ação inteira, do começo ao fim?', 'I heard the girl play the piano.', 'I heard the girl playing the piano.', 'I heard the girl to play the piano.', 'I heard the girl played the piano.', 'Com verbos dos sentidos, a forma base mostra a ação completa. A forma com -ing mostra uma parte da ação, em andamento.'],
+  ['He pretended ___ the answer.', 'to know', 'knowing', 'know', 'knew', 'Veja qual forma o verbo “pretend” pede depois de si: gerúndio ou infinitivo.'],
+  ['I didn’t mean ___ you waiting so long.', 'to keep', 'keeping', 'keep', 'kept', 'Veja qual forma a expressão “mean” pede depois de si, e depois confira o uso de “keep” com objeto.'],
+  ['He warned me ___ bothering her.', 'to stop', 'stopping', 'stop', 'stopped', 'Com “warn”, há um objeto (me) antes do verbo principal. Confira a regra para essa estrutura.'],
+  ['She was waiting for him ___ sorry.', 'to say', 'saying', 'say', 'said', 'Com “wait for”, há um objeto (him) antes do verbo principal. Confira a regra para essa estrutura.'],
+  ['I don’t mind ___ so much; he has other ways of expressing what he feels.', 'him not talking', 'him not to talk', 'him not talk', 'he not talking', 'Veja qual forma o verbo “mind” pede depois de si, e lembre que o objeto vem antes do verbo, na mesma forma.']
 ]);
 const REC_R3 = RQ([
-  ['English ___ in many countries.', 'is spoken', 'are spoken', 'speaks', 'is speak', 'Sujeito singular pede “is” + particípio: is spoken.'],
-  ['Cars ___ in Germany every year.', 'are made', 'is made', 'make', 'are making', 'Sujeito plural: are + particípio: Cars are made.'],
-  ['The letters ___ every morning.', 'are delivered', 'is delivered', 'deliver', 'delivers', 'Letters é plural: are delivered.'],
-  ['Bread ___ from wheat flour.', 'is made', 'are made', 'make', 'is making', 'Bread é singular: is made.'],
-  ['The windows ___ by the cleaners on Mondays.', 'are cleaned', 'is cleaned', 'clean', 'cleaning', 'Windows é plural: are cleaned.'],
-  ['Ativa: They sell tickets at the gate. Passiva:', 'Tickets are sold at the gate.', 'Tickets is sold at the gate.', 'Tickets are selling at the gate.', 'Tickets sell by the gate.', 'O objeto (tickets) vira sujeito, e o verbo vira are sold.'],
-  ['Passe para a voz ativa: A lot of water is used to make T-shirts.', 'They use a lot of water to make T-shirts.', 'They uses a lot of water to make T-shirts.', 'They are used a lot of water to make T-shirts.', 'T-shirts use a lot of water to make them.', 'O sujeito da passiva (a lot of water) vira objeto. Sujeito novo: they. Verbo: use.'],
-  ['Clothes ___ made in this factory.', 'aren’t', 'isn’t', 'don’t', 'not are', 'Negativa na passiva: are not (aren’t) + particípio. Clothes é plural.'],
-  ['___ these shoes made in Italy?', 'Are', 'Is', 'Do', 'Does', 'Pergunta na passiva: Are + sujeito plural + particípio. Are these shoes made in Italy?'],
-  ['Many of these cars ___ to countries around the world.', 'are exported', 'is exported', 'export', 'are exporting', 'Cars é plural: are exported (exportar = export; particípio exported).'],
-  ['Over 750,000 people ___ in the car industry in Germany.', 'are employed', 'is employed', 'employ', 'are employing', 'People é plural: are employed (empregar = employ).'],
-  ['This coffee ___ by a small company in Minas Gerais.', 'is produced', 'are produced', 'produces', 'is producing', 'Coffee é singular: is produced. “By” indica quem faz a ação.'],
-  ['Qual frase está na voz passiva?', 'Shoes are sold in this shop.', 'They sell shoes in this shop.', 'The shop is selling shoes.', 'Shoes sell well in this shop.', 'Voz passiva = be + particípio. “Shoes sell well” é ativa (sem be + particípio).'],
-  ['Milk ___ from cows every day.', 'is taken', 'are taken', 'takes', 'is taking', 'Milk é singular: is taken from cows.'],
-  ['Doors ___ by security guards every night.', 'are locked', 'is locked', 'lock', 'are locking', 'Doors é plural: are locked (trancar = lock; particípio locked).']
+  ['English ___ in many countries.', 'is spoken', 'are spoken', 'speaks', 'is speak', 'Na voz passiva do presente, o verbo “be” concorda com o sujeito, e o verbo principal vai no particípio.'],
+  ['Cars ___ in Germany every year.', 'are made', 'is made', 'make', 'are making', 'Confira se o sujeito é singular ou plural, depois escolha o “be” e o particípio.'],
+  ['The letters ___ every morning.', 'are delivered', 'is delivered', 'deliver', 'delivers', 'Na passiva do presente, o “be” concorda com o sujeito, e o verbo principal fica no particípio.'],
+  ['Bread ___ from wheat flour.', 'is made', 'are made', 'make', 'is making', 'Veja se o sujeito é singular ou plural antes de escolher o verbo “be”.'],
+  ['The windows ___ by the cleaners on Mondays.', 'are cleaned', 'is cleaned', 'clean', 'cleaning', 'Confira o número do sujeito. O “be” concorda com ele, e o verbo principal vai no particípio.'],
+  ['Ativa: They sell tickets at the gate. Passiva:', 'Tickets are sold at the gate.', 'Tickets is sold at the gate.', 'Tickets are selling at the gate.', 'Tickets sell by the gate.', 'Na passiva, o objeto da frase ativa vira sujeito. Confira o “be” e o particípio do verbo.'],
+  ['Passe para a voz ativa: A lot of water is used to make T-shirts.', 'They use a lot of water to make T-shirts.', 'They uses a lot of water to make T-shirts.', 'They are used a lot of water to make T-shirts.', 'T-shirts use a lot of water to make them.', 'Na voz ativa, o sujeito é quem faz a ação. Confira o sujeito e a forma verbal na ativa.'],
+  ['Clothes ___ made in this factory.', 'aren’t', 'isn’t', 'don’t', 'not are', 'Na negativa da passiva, o “not” vem depois do verbo “be”, que concorda com o sujeito.'],
+  ['___ these shoes made in Italy?', 'Are', 'Is', 'Do', 'Does', 'Em perguntas na passiva, o verbo “be” vem antes do sujeito e concorda com ele.'],
+  ['Many of these cars ___ to countries around the world.', 'are exported', 'is exported', 'export', 'are exporting', 'Confira a concordância do “be” com o sujeito e a forma de particípio do verbo principal.'],
+  ['Over 750,000 people ___ in the car industry in Germany.', 'are employed', 'is employed', 'employ', 'are employing', 'Confira se o sujeito é singular ou plural, e use o “be” correspondente com o particípio.'],
+  ['This coffee ___ by a small company in Minas Gerais.', 'is produced', 'are produced', 'produces', 'is producing', 'Confira se o sujeito é singular ou plural e observe o particípio do verbo principal.'],
+  ['Qual frase está na voz passiva?', 'Shoes are sold in this shop.', 'They sell shoes in this shop.', 'The shop is selling shoes.', 'Shoes sell well in this shop.', 'A voz passiva usa sempre “be” seguido do particípio. Procure essa estrutura em cada opção.'],
+  ['Milk ___ from cows every day.', 'is taken', 'are taken', 'takes', 'is taking', 'Confira o número do sujeito e a forma passiva do presente.'],
+  ['Doors ___ by security guards every night.', 'are locked', 'is locked', 'lock', 'are locking', 'Confira o número do sujeito e a forma passiva do presente.']
 ]);
 const REC_R4 = RQ([
-  ['Particípio passado de “write”:', 'written', 'wrote', 'writed', 'write', 'Write → wrote → written (irregular).'],
-  ['Particípio passado de “take”:', 'taken', 'took', 'taked', 'takes', 'Take → took → taken.'],
-  ['Particípio passado de “make”:', 'made', 'maked', 'make', 'maden', 'Make → made → made.'],
-  ['I have ___ too much cake today.', 'eaten', 'ate', 'eat', 'eated', 'Eat → ate → eaten. Com have, usa-se o particípio: have eaten.'],
-  ['This book ___ in English.', 'is written', 'is wrote', 'was written', 'is write', 'Voz passiva presente: is + particípio (written).'],
-  ['She has ___ three novels.', 'written', 'wrote', 'write', 'writed', 'Presente perfeito: has + particípio: has written.'],
-  ['We have ___ our homework already.', 'done', 'did', 'does', 'doed', 'Do → did → done.'],
-  ['Mark has ___ the window.', 'broken', 'broke', 'break', 'breaked', 'Break → broke → broken.'],
-  ['Bread ___ by my grandmother every Sunday.', 'is baked', 'bakes', 'is bake', 'are baked', 'Voz passiva presente: bread is baked (assar = bake; particípio baked, regular).'],
-  ['Pedro had never ___ a dance performance before.', 'seen', 'saw', 'see', 'sawn', 'See → saw → seen. Had + particípio: had seen.'],
-  ['The tickets were ___ online last week.', 'bought', 'buy', 'buyed', 'buying', 'Buy → bought → bought. Passiva no passado: were bought.'],
-  ['The teacher has ___ us a lot this year.', 'taught', 'teached', 'teach', 'taughted', 'Teach → taught → taught.'],
-  ['Qual é o particípio passado de “choose”?', 'chosen', 'chose', 'choosed', 'choosing', 'Choose → chose → chosen.'],
-  ['The gift was ___ by my best friend.', 'given', 'gave', 'give', 'gived', 'Give → gave → given. Passiva: was given.'],
-  ['Have you ever ___ a horse?', 'ridden', 'rode', 'rided', 'ride', 'Ride → rode → ridden. Have you ever ridden...? (presente perfeito).']
+  ['Particípio passado de “write”:', 'written', 'wrote', 'writed', 'write', 'O verbo é irregular: o particípio não segue a regra de “ed” e precisa ser memorizado.'],
+  ['Particípio passado de “take”:', 'taken', 'took', 'taked', 'takes', 'O verbo é irregular. Compare o particípio com o passado simples e confira a lista.'],
+  ['Particípio passado de “make”:', 'made', 'maked', 'make', 'maden', 'O verbo é irregular. O particípio não segue a regra de “ed”.'],
+  ['I have ___ too much cake today.', 'eaten', 'ate', 'eat', 'eated', 'Com “have”, usa-se o particípio, não o passado simples. Confira a forma irregular do verbo.'],
+  ['This book ___ in English.', 'is written', 'is wrote', 'was written', 'is write', 'Na passiva do presente, o “be” vem no presente e o verbo principal no particípio. Confira o tempo verbal da frase.'],
+  ['She has ___ three novels.', 'written', 'wrote', 'write', 'writed', 'Presente perfeito: “has” + particípio. Confira a forma irregular do verbo.'],
+  ['We have ___ our homework already.', 'done', 'did', 'does', 'doed', 'Depois de “have”, usa-se o particípio irregular do verbo, não o passado simples.'],
+  ['Mark has ___ the window.', 'broken', 'broke', 'break', 'breaked', 'Presente perfeito com verbo irregular: “has” + particípio.'],
+  ['Bread ___ by my grandmother every Sunday.', 'is baked', 'bakes', 'is bake', 'are baked', 'Passiva do presente: confira o “be” de acordo com o sujeito e o particípio do verbo.'],
+  ['Pedro had never ___ a dance performance before.', 'seen', 'saw', 'see', 'sawn', 'Depois de “had”, usa-se o particípio, não o passado simples. Confira a forma irregular do verbo.'],
+  ['The tickets were ___ online last week.', 'bought', 'buy', 'buyed', 'buying', 'Passiva no passado: “were” + particípio. Confira a forma irregular do verbo.'],
+  ['The teacher has ___ us a lot this year.', 'taught', 'teached', 'teach', 'taughted', 'Presente perfeito: “has” + particípio do verbo irregular.'],
+  ['Qual é o particípio passado de “choose”?', 'chosen', 'chose', 'choosed', 'choosing', 'O verbo é irregular. Diferencie o particípio do passado simples e confira a lista.'],
+  ['The gift was ___ by my best friend.', 'given', 'gave', 'give', 'gived', 'Passiva no passado: “was” + particípio. Confira a forma irregular do verbo.'],
+  ['Have you ever ___ a horse?', 'ridden', 'rode', 'rided', 'ride', 'Em perguntas do presente perfeito, usa-se “have” + particípio. Confira a forma irregular.']
 ]);
 const REC_UNITS = [
-  RECU('rc1', 'Could e should', 'modais', 'Inglês · Recuperação · Modais', ['Should + verbo base (sem “to” e sem “s”) dá conselho ou recomendação: You should rest.', 'Shouldn’t + verbo base é conselho negativo: You shouldn’t eat so much sugar.', 'Could + verbo base indica capacidade no passado (I could swim = eu sabia nadar) ou sugestão (We could go to the park).', 'Should have + particípio fala do que deveria ter acontecido e não aconteceu: I should have studied.', 'Shouldn’t have + particípio fala do que não deveria ter acontecido, mas aconteceu: You shouldn’t have bought that.', 'Could have + particípio fala do que era possível no passado e não aconteceu: We could have taken a taxi.', 'Nunca use “to” depois de should ou could: “You should to go” está errado; o certo é “You should go”.', 'Pergunta de conselho: Should I + verbo base? Should I call her?'], REC_R1),
-  RECU('rc2', 'Gerúndio e infinitivo', 'gerúndio e infinitivo', 'Inglês · Recuperação · Gerúndio e infinitivo', ['Gerúndio é verbo + ing e funciona como substantivo: Swimming is fun. Também vem depois de preposição: I’m good at drawing.', 'Verbos seguidos de gerúndio: enjoy, avoid, finish, mind, can’t help, consider, admit. Ex.: I enjoy listening to music.', 'Verbos seguidos de infinitivo com “to”: decide, want, expect, agree, afford, pretend, promise, plan. Ex.: They decided to start early.', 'Verbo + objeto + “to” + infinitivo: ask, tell, warn, expect, want, remind. Ex.: My mother asked me to lock the door.', 'Verbo + objeto + infinitivo sem “to”: make e let. Ex.: The teacher made us read. Let me use your pen.', 'Keep you waiting = fazer alguém esperar. Ex.: I didn’t mean to keep you waiting.', 'Verbos dos sentidos (see, hear, watch, feel) + objeto + infinitivo sem “to” = ação completa, do começo ao fim: I heard the girl play the piano.', 'Verbos dos sentidos + objeto + -ing = parte da ação, em andamento: I heard the girl playing the piano.'], REC_R2),
-  RECU('rc3', 'Voz passiva', 'voz passiva', 'Inglês · Recuperação · Voz passiva', ['Voz ativa: o sujeito faz a ação. Ex.: They make cars in Brazil.', 'Voz passiva: o sujeito recebe a ação. Forma: am / is / are + particípio passado (V3). Ex.: Cars are made in Brazil.', 'Use is com sujeito singular e are com sujeito plural: The letter is sent. The letters are sent.', 'Negativa: am / is / are + not + particípio: Clothes aren’t made here.', 'Pergunta: Is / Are + sujeito + particípio? Ex.: Are these shoes made in Italy?', 'Na passiva, o objeto da frase ativa vira sujeito: They sell tickets. Tickets are sold.', 'Use “by” só quando for importante dizer quem faz a ação: This coffee is produced by a small company.', 'Para passar da passiva para a ativa: o sujeito da passiva vira objeto, e o verbo volta ao presente simples.'], REC_R3),
-  RECU('rc4', 'Particípio irregular', 'particípio passado', 'Inglês · Recuperação · Particípio passado', ['Particípio passado (V3) é usado com have / has (presente perfeito) e com be (voz passiva). Ex.: I have written. / The book is written.', 'Verbos regulares: V3 = V2 = verbo + ed (cook, cooked, cooked). Verbos irregulares têm V3 próprio e precisam ser decorados.', 'Lista: go, went, gone; see, saw, seen; write, wrote, written; take, took, taken; make, made, made; do, did, done; eat, ate, eaten; break, broke, broken.', 'Lista: choose, chose, chosen; give, gave, given; ride, rode, ridden; teach, taught, taught; buy, bought, bought; begin, began, begun; drink, drank, drunk.', 'Presente perfeito: have / has + particípio. Ex.: She has taught us a lot.', 'Passiva passada: was / were + particípio. Ex.: The tickets were bought online.', 'Atenção: depois de have nunca use o passado simples. “I have went” está errado; o certo é “I have gone”.'], REC_R4)
+  RECU('rc1', 'Could e should', 'modais', 'Inglês · Recuperação · Modais', ['Should + verbo base (sem “to” e sem “s”) dá conselho ou recomendação: You should rest.', 'Shouldn’t + verbo base é conselho negativo: You shouldn’t eat so much sugar.', 'Could + verbo base indica capacidade no passado (I could swim = eu sabia nadar) ou sugestão (We could go to the park).', 'Should have + particípio fala do que deveria ter acontecido e não aconteceu: I should have studied.', 'Shouldn’t have + particípio fala do que não deveria ter acontecido, mas aconteceu: You shouldn’t have bought that.', 'Could have + particípio fala do que era possível no passado e não aconteceu: We could have taken a taxi.', 'Nunca use “to” depois de should ou could: “You should to go” está errado.', 'Pergunta de conselho: Should I + verbo base? Should I call her?'], REC_R1),
+  RECU('rc2', 'Gerúndio e infinitivo', 'gerúndio e infinitivo', 'Inglês · Recuperação · Gerúndio e infinitivo', ['Gerúndio é verbo + ing e funciona como substantivo: Swimming is fun. Também vem depois de preposição: I’m good at drawing.', 'Verbos seguidos de gerúndio: enjoy, avoid, finish, mind, can’t help, consider, admit. Ex.: I enjoy reading books.', 'Verbos seguidos de infinitivo com “to”: decide, want, expect, agree, afford, pretend, promise, plan. Ex.: They plan to travel.', 'Verbo + objeto + “to” + infinitivo: ask, tell, warn, expect, want, remind. Ex.: My mother told me to wait.', 'Verbo + objeto + infinitivo sem “to”: make e let. Ex.: The coach made us run. Let me use your pen.', 'Keep you waiting = fazer alguém esperar. Ex.: I meant to call you.', 'Verbos dos sentidos (see, hear, watch, feel) + objeto + forma base = ação completa, do começo ao fim: I saw him cross the street.', 'Verbos dos sentidos + objeto + -ing = parte da ação, em andamento: I saw him crossing the street.'], REC_R2),
+  RECU('rc3', 'Voz passiva', 'voz passiva', 'Inglês · Recuperação · Voz passiva', ['Voz ativa: o sujeito faz a ação. Ex.: They build houses.', 'Voz passiva: o sujeito recebe a ação. Forma: am / is / are + particípio passado (V3). Ex.: Houses are built.', 'Use is com sujeito singular e are com sujeito plural: The letter is sent. The letters are sent.', 'Negativa: am / is / are + not + particípio: Shoes aren’t sold here.', 'Pergunta: Is / Are + sujeito + particípio? Ex.: Is the room cleaned every day?', 'Na passiva, o objeto da frase ativa vira sujeito: They build houses. Houses are built.', 'Use “by” só quando for importante dizer quem faz a ação: This jacket is designed by a local artist.', 'Para passar da passiva para a ativa: o sujeito da passiva vira objeto, e o verbo volta ao presente simples.'], REC_R3),
+  RECU('rc4', 'Particípio irregular', 'particípio passado', 'Inglês · Recuperação · Particípio passado', ['Particípio passado (V3) é usado com have / has (presente perfeito) e com be (voz passiva). Ex.: I have finished the book. / The song is sung.', 'Verbos regulares: V3 = V2 = verbo + ed (cook, cooked, cooked). Verbos irregulares têm V3 próprio e precisam ser decorados.', 'Lista: go, went, gone; see, saw, seen; write, wrote, written; take, took, taken; make, made, made; do, did, done; eat, ate, eaten; break, broke, broken.', 'Lista: choose, chose, chosen; give, gave, given; ride, rode, ridden; teach, taught, taught; buy, bought, bought; begin, began, begun; drink, drank, drunk.', 'Presente perfeito: have / has + particípio. Ex.: They have driven many miles.', 'Passiva passada: was / were + particípio. Ex.: The house was sold last year.', 'Atenção: depois de have nunca use o passado simples. “I have went” está errado.'], REC_R4)
 ];
 REC_UNITS[0].lessons[0].free = true;
 const REC_ALL_QS = [...REC_R1, ...REC_R2, ...REC_R3, ...REC_R4];
@@ -2060,7 +2060,7 @@ function showMissReview(n, miss){
   $('#lpbar').style.width = '0%';
   renderHearts();
   const teoria = (n.resumo || []).map(r => `<li>${esc(r)}</li>`).join('');
-  const items = miss.map((m, k) => `<div class="resumo" style="margin-top:10px"><p class="qnum" style="margin:0 0 4px">Erro ${k + 1}</p><p style="margin:0 0 6px"><b>${esc(m.q)}</b></p><p style="margin:0 0 6px">Resposta certa: <b>${esc(m.opts[m.a])}</b></p><p style="margin:0">${esc(m.exp)}</p>${m.svg || ''}</div>`).join('');
+  const items = miss.map((m, k) => `<div class="resumo" style="margin-top:10px"><p class="qnum" style="margin:0 0 4px">Erro ${k + 1}</p><p style="margin:0 0 6px"><b>${esc(m.q)}</b></p>${n.rec ? '' : `<p style="margin:0 0 6px">Resposta certa: <b>${esc(m.opts[m.a])}</b></p>`}<p style="margin:0">${esc(m.exp)}</p>${m.svg || ''}</div>`).join('');
   $('#lq').innerHTML = `<p class="qnum">Revisão obrigatória antes de refazer</p><h3 style="margin-bottom:8px">${esc(n.title)}</h3>` +
     `<p class="muted" style="margin:0 0 4px">Releia a teoria desta lição:</p><div class="resumo" style="margin-top:0"><ul>${teoria}</ul></div>` +
     `<p class="muted" style="margin:14px 0 4px">Agora, o que você errou:</p>${items}` +
@@ -2106,10 +2106,10 @@ function answer(k){
   }
   document.querySelectorAll('.opt').forEach((b, j) => {
     b.disabled = true;
-    if (j === q.a) b.classList.add('right');
+    if (j === q.a && !run.n.rec) b.classList.add('right');
     else if (j === k) b.classList.add('wrong');
   });
-  record(ok, q, ok ? `<strong class="ok">Isso aí!</strong> ${esc(q.exp)}${q.svg || ''}` : `<strong class="bad">Não foi dessa vez.</strong> A resposta certa é: <b>${esc(q.opts[q.a])}</b>`);
+  record(ok, q, run.n.rec ? (ok ? `<strong class="ok">Isso aí!</strong>` : `<strong class="bad">Não foi dessa vez.</strong> ${esc(q.exp)}`) : (ok ? `<strong class="ok">Isso aí!</strong> ${esc(q.exp)}${q.svg || ''}` : `<strong class="bad">Não foi dessa vez.</strong> A resposta certa é: <b>${esc(q.opts[q.a])}</b>`));
 }
 function reveal(){
   if (run.answered) return;
