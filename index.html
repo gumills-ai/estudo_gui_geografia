@@ -1876,8 +1876,8 @@ MAT8_UNITS.forEach(u => { u.boss = mkBoss(u.lessons, u.id + '-boss', 'Simulado: 
 MAT8_UNITS[0].lessons[0].free = true;
 
 /* ---------- INGLÊS · RECUPERAÇÃO (could/should, gerúndio e infinitivo, voz passiva, particípio passado) ----------
-   Cada tentativa sorteia 10 perguntas de um banco de 15. Passa só com nota maior que 9 (10 de 10).
-   Ao errar, a aluna vê a teoria e refaz com perguntas diferentes do banco. Uma única resposta errada encerra a tentativa. */
+   Cada tentativa sorteia 10 perguntas de um banco de 15. Passa com nota 9 ou 10 (no máximo 1 erro). Com 2 erros, refaz com perguntas novas.
+   Ao errar, a aluna vê a teoria e refaz com perguntas diferentes do banco. Duas respostas erradas encerram a tentativa. */
 const RECR = { n: 0 };
 const RQ = items => items.map(([q, c, d1, d2, d3, exp]) => { const r = RECR.n++ % 4, o = [c, d1, d2, d3]; return { q, opts: o.map((_, j) => o[(j + r) % 4]), a: (4 - r) % 4, exp }; });
 const recSample = n => {
@@ -1959,14 +1959,14 @@ const REC_R4 = RQ([
   ['Have you ever ___ a horse?', 'ridden', 'rode', 'rided', 'ride', 'Em perguntas do presente perfeito, usa-se “have” + particípio. Confira a forma irregular.']
 ]);
 const REC_UNITS = [
-  RECU('rc1', 'Could e should', 'modais', 'Inglês · Recuperação · Modais', ['Should + verbo base (sem “to” e sem “s”) dá conselho ou recomendação: You should rest.', 'Shouldn’t + verbo base é conselho negativo: You shouldn’t eat so much sugar.', 'Could + verbo base indica capacidade no passado (I could swim = eu sabia nadar) ou sugestão (We could go to the park).', 'Should have + particípio fala do que deveria ter acontecido e não aconteceu: I should have studied.', 'Shouldn’t have + particípio fala do que não deveria ter acontecido, mas aconteceu: You shouldn’t have bought that.', 'Could have + particípio fala do que era possível no passado e não aconteceu: We could have taken a taxi.', 'Nunca use “to” depois de should ou could: “You should to go” está errado.', 'Pergunta de conselho: Should I + verbo base? Should I call her?'], REC_R1),
-  RECU('rc2', 'Gerúndio e infinitivo', 'gerúndio e infinitivo', 'Inglês · Recuperação · Gerúndio e infinitivo', ['Gerúndio é verbo + ing e funciona como substantivo: Swimming is fun. Também vem depois de preposição: I’m good at drawing.', 'Verbos seguidos de gerúndio: enjoy, avoid, finish, mind, can’t help, consider, admit. Ex.: I enjoy reading books.', 'Verbos seguidos de infinitivo com “to”: decide, want, expect, agree, afford, pretend, promise, plan. Ex.: They plan to travel.', 'Verbo + objeto + “to” + infinitivo: ask, tell, warn, expect, want, remind. Ex.: My mother told me to wait.', 'Verbo + objeto + infinitivo sem “to”: make e let. Ex.: The coach made us run. Let me use your pen.', 'Keep you waiting = fazer alguém esperar. Ex.: I meant to call you.', 'Verbos dos sentidos (see, hear, watch, feel) + objeto + forma base = ação completa, do começo ao fim: I saw him cross the street.', 'Verbos dos sentidos + objeto + -ing = parte da ação, em andamento: I saw him crossing the street.'], REC_R2),
-  RECU('rc3', 'Voz passiva', 'voz passiva', 'Inglês · Recuperação · Voz passiva', ['Voz ativa: o sujeito faz a ação. Ex.: They build houses.', 'Voz passiva: o sujeito recebe a ação. Forma: am / is / are + particípio passado (V3). Ex.: Houses are built.', 'Use is com sujeito singular e are com sujeito plural: The letter is sent. The letters are sent.', 'Negativa: am / is / are + not + particípio: Shoes aren’t sold here.', 'Pergunta: Is / Are + sujeito + particípio? Ex.: Is the room cleaned every day?', 'Na passiva, o objeto da frase ativa vira sujeito: They build houses. Houses are built.', 'Use “by” só quando for importante dizer quem faz a ação: This jacket is designed by a local artist.', 'Para passar da passiva para a ativa: o sujeito da passiva vira objeto, e o verbo volta ao presente simples.'], REC_R3),
-  RECU('rc4', 'Particípio irregular', 'particípio passado', 'Inglês · Recuperação · Particípio passado', ['Particípio passado (V3) é usado com have / has (presente perfeito) e com be (voz passiva). Ex.: I have finished the book. / The song is sung.', 'Verbos regulares: V3 = V2 = verbo + ed (cook, cooked, cooked). Verbos irregulares têm V3 próprio e precisam ser decorados.', 'Lista: go, went, gone; see, saw, seen; write, wrote, written; take, took, taken; make, made, made; do, did, done; eat, ate, eaten; break, broke, broken.', 'Lista: choose, chose, chosen; give, gave, given; ride, rode, ridden; teach, taught, taught; buy, bought, bought; begin, began, begun; drink, drank, drunk.', 'Presente perfeito: have / has + particípio. Ex.: They have driven many miles.', 'Passiva passada: was / were + particípio. Ex.: The house was sold last year.', 'Atenção: depois de have nunca use o passado simples. “I have went” está errado.'], REC_R4)
+  RECU('rc1', 'Could e should', 'modais', 'Inglês · Recuperação · Modais · passa com no máximo 1 erro', ['Should + verbo base (sem “to” e sem “s”) dá conselho ou recomendação: You should rest.', 'Shouldn’t + verbo base é conselho negativo: You shouldn’t eat so much sugar.', 'Could + verbo base indica capacidade no passado (I could swim = eu sabia nadar) ou sugestão (We could go to the park).', 'Should have + particípio fala do que deveria ter acontecido e não aconteceu: I should have studied.', 'Shouldn’t have + particípio fala do que não deveria ter acontecido, mas aconteceu: You shouldn’t have bought that.', 'Could have + particípio fala do que era possível no passado e não aconteceu: We could have taken a taxi.', 'Nunca use “to” depois de should ou could: “You should to go” está errado.', 'Pergunta de conselho: Should I + verbo base? Should I call her?'], REC_R1),
+  RECU('rc2', 'Gerúndio e infinitivo', 'gerúndio e infinitivo', 'Inglês · Recuperação · Gerúndio e infinitivo · passa com no máximo 1 erro', ['Gerúndio é verbo + ing e funciona como substantivo: Swimming is fun. Também vem depois de preposição: I’m good at drawing.', 'Verbos seguidos de gerúndio: enjoy, avoid, finish, mind, can’t help, consider, admit. Ex.: I enjoy reading books.', 'Verbos seguidos de infinitivo com “to”: decide, want, expect, agree, afford, pretend, promise, plan. Ex.: They plan to travel.', 'Verbo + objeto + “to” + infinitivo: ask, tell, warn, expect, want, remind. Ex.: My mother told me to wait.', 'Verbo + objeto + infinitivo sem “to”: make e let. Ex.: The coach made us run. Let me use your pen.', 'Keep you waiting = fazer alguém esperar. Ex.: I meant to call you.', 'Verbos dos sentidos (see, hear, watch, feel) + objeto + forma base = ação completa, do começo ao fim: I saw him cross the street.', 'Verbos dos sentidos + objeto + -ing = parte da ação, em andamento: I saw him crossing the street.'], REC_R2),
+  RECU('rc3', 'Voz passiva', 'voz passiva', 'Inglês · Recuperação · Voz passiva · passa com no máximo 1 erro', ['Voz ativa: o sujeito faz a ação. Ex.: They build houses.', 'Voz passiva: o sujeito recebe a ação. Forma: am / is / are + particípio passado (V3). Ex.: Houses are built.', 'Use is com sujeito singular e are com sujeito plural: The letter is sent. The letters are sent.', 'Negativa: am / is / are + not + particípio: Shoes aren’t sold here.', 'Pergunta: Is / Are + sujeito + particípio? Ex.: Is the room cleaned every day?', 'Na passiva, o objeto da frase ativa vira sujeito: They build houses. Houses are built.', 'Use “by” só quando for importante dizer quem faz a ação: This jacket is designed by a local artist.', 'Para passar da passiva para a ativa: o sujeito da passiva vira objeto, e o verbo volta ao presente simples.'], REC_R3),
+  RECU('rc4', 'Particípio irregular', 'particípio passado', 'Inglês · Recuperação · Particípio passado · passa com no máximo 1 erro', ['Particípio passado (V3) é usado com have / has (presente perfeito) e com be (voz passiva). Ex.: I have finished the book. / The song is sung.', 'Verbos regulares: V3 = V2 = verbo + ed (cook, cooked, cooked). Verbos irregulares têm V3 próprio e precisam ser decorados.', 'Lista: go, went, gone; see, saw, seen; write, wrote, written; take, took, taken; make, made, made; do, did, done; eat, ate, eaten; break, broke, broken.', 'Lista: choose, chose, chosen; give, gave, given; ride, rode, ridden; teach, taught, taught; buy, bought, bought; begin, began, begun; drink, drank, drunk.', 'Presente perfeito: have / has + particípio. Ex.: They have driven many miles.', 'Passiva passada: was / were + particípio. Ex.: The house was sold last year.', 'Atenção: depois de have nunca use o passado simples. “I have went” está errado.'], REC_R4)
 ];
 REC_UNITS[0].lessons[0].free = true;
 const REC_ALL_QS = [...REC_R1, ...REC_R2, ...REC_R3, ...REC_R4];
-REC_UNITS.push({ id:'rcf', subj:'rec', sub:'Recuperação · Simulado final', title:'Simulado final', lessons:[], boss:{ id:'rcf-boss', title:'Simulado final de Inglês', boss:true, rec:true, resumo: REC_UNITS.flatMap(u => u.boss.resumo), bank: REC_ALL_QS, qs: REC_ALL_QS, size: 10 } });
+REC_UNITS.push({ id:'rcf', subj:'rec', sub:'Recuperação · Simulado final · passa com no máximo 1 erro', title:'Simulado final', lessons:[], boss:{ id:'rcf-boss', title:'Simulado final de Inglês', boss:true, rec:true, resumo: REC_UNITS.flatMap(u => u.boss.resumo), bank: REC_ALL_QS, qs: REC_ALL_QS, size: 10 } });
 const ALL_UNITS = [...HIS_UNITS, ...MAT8_UNITS, ...REC_UNITS];
 const FLAT = ALL_UNITS.flatMap(u => [...u.lessons, u.boss]);
 
@@ -2045,7 +2045,7 @@ function renderTrail(){
 /* ---------- LESSON ---------- */
 let run = null;
 function startLesson(n){
-  run = { n, qs: n.rec ? recSample(n) : n.qs, i: 0, hearts: n.rec ? 1 : 5, right: 0, answered: false, log: [], miss: [] };
+  run = { n, qs: n.rec ? recSample(n) : n.qs, i: 0, hearts: n.rec ? 2 : 5, right: 0, answered: false, log: [], miss: [] };
   $('#ltitle').textContent = n.title;
   $('#btnResumo').hidden = true;
   $('#resumo').hidden = true;
@@ -2157,7 +2157,7 @@ function finish(){
   const pct = Math.round(run.right / total * 100);
   const isReview = run.n.id === 'review';
   const isBoss = !!run.n.boss;
-  const passed = isReview ? run.hearts > 0 : (run.n.mestre ? run.hearts > 0 : (run.n.rec ? pct > 90 : pct >= 70));
+  const passed = isReview ? run.hearts > 0 : (run.n.mestre ? run.hearts > 0 : (run.n.rec ? pct >= 90 : pct >= 70));
   if (!isReview) {
     const r = S.results[run.n.id] || { done: false, best: 0, attempts: 0 };
     S.results[run.n.id] = { done: r.done || passed, best: Math.max(r.best, pct), attempts: r.attempts + 1 };
@@ -2262,7 +2262,7 @@ $('#lq').addEventListener('click', e => {
   const b = e.target.closest('.opt');
   if (b) return answer(Number(b.dataset.k));
   if (e.target.closest('#reveal')) reveal();
-  if (e.target.closest('#startQ')) { Object.assign(run, { qs: run.n.rec ? recSample(run.n) : run.qs, i: 0, hearts: run.n.rec ? 1 : 5, right: 0, answered: false, log: [], miss: [] }); renderQ(); }
+  if (e.target.closest('#startQ')) { Object.assign(run, { qs: run.n.rec ? recSample(run.n) : run.qs, i: 0, hearts: run.n.rec ? 2 : 5, right: 0, answered: false, log: [], miss: [] }); renderQ(); }
 });
 $('#selfgrade').addEventListener('click', e => {
   const b = e.target.closest('[data-ok]');
